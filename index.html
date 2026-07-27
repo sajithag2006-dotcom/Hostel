@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Hostel Management System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+        }
+
+        header {
+            background: #243447;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #1abc9c;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav button {
+            background: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .dashboard {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            width: 220px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #243447;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        form {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #1abc9c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #159a80;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            color: green;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 40px;
+            background: #243447;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Smart Hostel Management System</h1>
+    <p>Outpass & Visitor Management</p>
+</header>
+
+<nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('outpass')">Outpass</button>
+    <button onclick="showSection('visitor')">Visitor</button>
+</nav>
+
+<div class="container">
+
+    <!-- HOME -->
+    <div id="home" class="section">
+
+        <h2 style="text-align:center; margin-bottom:25px;">
+            Hostel Dashboard
+        </h2>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Students</h3>
+                <p>100+</p>
+            </div>
+
+            <div class="card">
+                <h3>Outpass Requests</h3>
+                <p>25</p>
+            </div>
+
+            <div class="card">
+                <h3>Visitors</h3>
+                <p>15</p>
+            </div>
+
+            <div class="card">
+                <h3>Pending Approval</h3>
+                <p>10</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- OUTPASS -->
+    <div id="outpass" class="section" style="display:none;">
+
+        <h2 style="text-align:center;">
+            Student Outpass Request
+        </h2>
+
+        <form id="outpassForm">
+
+            <label>Student Name</label>
+            <input type="text" id="studentName" required>
+
+            <label>Register Number</label>
+            <input type="text" id="registerNumber" required>
+
+            <label>Department</label>
+            <input type="text" id="department" required>
+
+            <label>Purpose</label>
+            <input type="text" id="purpose" required>
+
+            <label>Destination</label>
+            <input type="text" id="destination" required>
+
+            <label>Out Date</label>
+            <input type="date" id="outDate" required>
+
+            <label>Return Date</label>
+            <input type="date" id="returnDate" required>
+
+            <button class="submit-btn" type="submit">
+                Submit Outpass Request
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+
+
+    <!-- VISITOR -->
+    <div id="visitor" class="section" style="display:none;">
+
+        <h2 style="text-align:center;">
+            Visitor Registration
+        </h2>
+
+        <form id="visitorForm">
+
+            <label>Visitor Name</label>
+            <input type="text" id="visitorName" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone" required>
+
+            <label>Student Name</label>
+            <input type="text" id="student" required>
+
+            <label>Relationship</label>
+            <input type="text" id="relationship" required>
+
+            <label>Visit Date</label>
+            <input type="date" id="visitDate" required>
+
+            <button class="submit-btn" type="submit">
+                Register Visitor
+            </button>
+
+        </form>
+
+        <p id="visitorMessage"></p>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Smart Hostel Management System</p>
+</footer>
+
+
+<script>
+
+    function showSection(sectionId) {
+
+        document.getElementById("home").style.display = "none";
+        document.getElementById("outpass").style.display = "none";
+        document.getElementById("visitor").style.display = "none";
+
+        document.getElementById(sectionId).style.display = "block";
+    }
+
+
+    document.getElementById("outpassForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let name = document.getElementById("studentName").value;
+
+        document.getElementById("message").innerText =
+            "Outpass request submitted successfully for " + name;
+
+        this.reset();
+    });
+
+
+    document.getElementById("visitorForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let visitor = document.getElementById("visitorName").value;
+
+        document.getElementById("visitorMessage").innerText =
+            "Visitor " + visitor + " registered successfully!";
+
+        this.reset();
+    });
+
+</script>
+
+</body>
+</html>
